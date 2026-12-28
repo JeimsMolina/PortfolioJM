@@ -3,13 +3,12 @@ import { FiLinkedin, FiGithub, FiDownload, FiArrowRight } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
 
 const skills = [
-  'React', 'JavaScript', 'Node.js', 'Express', 'Firebase', 'MongoDB',
-  'MySQL', 'C#', 'WPF', '.NET', 'C++', 'Java', 'Docker', 'Git/GitHub',
+  'React', 'Vue.js', 'JavaScript', 'Node.js', 'Express', 'MongoDB',
+  'MySQL', 'C#', 'WPF', '.NET', 'C++', 'Docker', 'Git/GitHub',
 ];
 
 const docs = [
   { href: '/Jeims_Molina_Resume.pdf', label: 'Resume' },
-  { href: '/Coverletter.pdf', label: 'Cover Letter' },
   { href: '/References.pdf', label: 'References' },
   { href: '/LoR.pdf', label: 'Letter of Recommendation' },
 ];
@@ -24,22 +23,19 @@ const About = () => {
     <section className="about container">
       <motion.div custom={0} variants={fadeUp} initial="hidden" animate="show" className="about-intro">
         <span className="section-eyebrow">About</span>
-        <h1 className="about-title">Discipline meets <span className="gradient-text">curiosity</span>.</h1>
+        <h1 className="about-title">Curious about <span className="gradient-text">what's next in AI</span>.</h1>
       </motion.div>
 
       <div className="about-grid">
         <motion.div custom={1} variants={fadeUp} initial="hidden" animate="show" className="about-text">
           <p>
-            I'm <strong className="accent-text">Jeims Molina</strong>, a Computer Science student and
-            NCAA Division I athlete currently based in the United States. Originally from Costa Rica,
-            I moved here on an athletic scholarship and learned quickly how to balance high-performance
-            athletics with demanding technical coursework.
+            I'm <strong className="accent-text">Jeims Molina</strong>, a software developer intern at
+            CitySpark and a computer science student at Weber State University. I came to the U.S.
+            from Costa Rica on an athletic scholarship and spent four years competing in NCAA Division I track and field.
           </p>
           <p>
-            That experience shaped how I approach software engineering: with discipline, consistency,
-            and a strong focus on execution. I enjoy building real, usable applications — whether that's
-            responsive React apps, full-stack systems, or desktop software — and continuously improving
-            both my technical skills and myself.
+            I love keeping up with the latest AI news and research, especially how new ideas are shaping
+            the future of software.
           </p>
         </motion.div>
 
@@ -83,7 +79,7 @@ const About = () => {
         <motion.div custom={4} variants={fadeUp} initial="hidden" animate="show" className="glass about-card">
           <span className="section-eyebrow">Education</span>
           <h3>Weber State University</h3>
-          <p className="about-degree">B.S. in Computer Science & Minor in Data Analytics</p>
+          <p className="about-degree">B.S. in Computer Science · Minors in Data Analytics and Cybersecurity</p>
           <p className="about-meta">Expected Spring 2027 · GPA 3.5</p>
           <div className="coursework">
             <strong>Relevant Coursework</strong>
@@ -94,14 +90,18 @@ const About = () => {
         <motion.div custom={5} variants={fadeUp} initial="hidden" animate="show" className="glass about-card">
           <span className="section-eyebrow">Experience</span>
           <div className="exp-item">
+            <h3>CitySpark</h3>
+            <p className="exp-sub">Software Developer Intern · May 2026 – Present</p>
+          </div>
+          <div className="exp-item">
             <h3>NCAA Division I Track & Field</h3>
-            <p className="exp-sub">3 Years · Student Athlete</p>
+            <p className="exp-sub">4 Years · Student Athlete</p>
             <p>Developed discipline, leadership, time management, and performance under pressure while competing at a high level.</p>
           </div>
           <div className="exp-item">
             <h3>Software Projects</h3>
             <p className="exp-sub">Academic & Personal</p>
-            <p>Built full-stack web apps, database-driven systems, and desktop applications using React, Node.js, Firebase, MongoDB, C#, and WPF with a strong focus on clean architecture and usability.</p>
+            <p>Built the PlugOnCampus EV charging dashboard and used GIS to shortlist three parking lots for field validation.</p>
           </div>
         </motion.div>
       </div>

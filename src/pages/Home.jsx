@@ -43,7 +43,7 @@ const Home = () => {
             <div className="stat-divider" />
             <div className="stat"><span className="stat-num">10+</span><span className="stat-label">Technologies</span></div>
             <div className="stat-divider" />
-            <div className="stat"><span className="stat-num">4</span><span className="stat-label">Featured Projects</span></div>
+            <div className="stat"><span className="stat-num">+{portfolioItems.length}</span><span className="stat-label">Featured Projects</span></div>
           </motion.div>
         </motion.div>
 

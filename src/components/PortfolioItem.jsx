@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { FiArrowUpRight } from 'react-icons/fi';
+import { FiArrowUpRight, FiStar } from 'react-icons/fi';
 import { useEffect, useState } from 'react';
 
 const PortfolioItem = ({ item, index = 0 }) => {
@@ -26,9 +26,15 @@ const PortfolioItem = ({ item, index = 0 }) => {
         <div className="project-image-wrap">
           <img src={images[imgIndex]} alt={item.title} loading="lazy" />
           <div className="project-overlay" />
-          <span className="project-cta">
-            <FiArrowUpRight />
-          </span>
+          {item.featuredLabel ? (
+            <span className="project-featured">
+              <FiStar aria-hidden="true" /> {item.featuredLabel}
+            </span>
+          ) : (
+            <span className="project-cta">
+              <FiArrowUpRight />
+            </span>
+          )}
           {images.length > 1 && (
             <div className="project-dots">
               {images.map((_, d) => (
@@ -74,6 +80,22 @@ const PortfolioItem = ({ item, index = 0 }) => {
           inset: 0;
           background: linear-gradient(to top, rgba(8,8,12,0.95) 0%, rgba(8,8,12,0.2) 60%, transparent 100%);
         }
+        .project-featured {
+          position: absolute;
+          top: 1rem;
+          right: 1rem;
+          display: inline-flex;
+          align-items: center;
+          gap: 0.4rem;
+          padding: 0.4rem 0.7rem;
+          border-radius: 999px;
+          background: var(--black);
+          color: var(--accent-bright);
+          font-size: 0.78rem;
+          font-weight: 700;
+          text-transform: uppercase;
+        }
+        .project-featured svg { fill: currentColor; }
         .project-cta {
           position: absolute;
           top: 1rem;

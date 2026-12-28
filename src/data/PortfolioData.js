@@ -1,11 +1,37 @@
-import sportImg from "../assets/Sport.png";
 import vueImg from "../assets/MigrationSquared.png";
 import venuesImg from "../assets/Venues.png";
 import managerImg from "../assets/manager.png";
 import polygonImg from "../assets/Polygon.png";
 import centerRadiusImg from "../assets/CenterRadius.png";
+import plugOnCampusMap from "../assets/PlugOnCampusMap.png";
+import plugOnCampusUtilization from "../assets/PlugOnCampusUtilization.png";
+import plugOnCampusHeatmap from "../assets/PlugOnCampusHeatmap.png";
+import aiModerationImg from "../assets/AIModeration.webp";
 
 const portfolioItems = [
+  {
+    id: "plug-on-campus",
+    title: "PlugOnCampus — EV Charging Analytics & Site Planning | Weber State University",
+    description: "An EV charging dashboard and GIS-based site planning for Weber State University.",
+    details:
+      "Built and deployed an EV charging analytics dashboard and developed a GIS-based method that combined verified data on 20 stations and 54 ports with simulated charging activity. Evaluated eight parking lots and shortlisted three for field validation.",
+    image: plugOnCampusMap,
+    featuredLabel: "Research",
+    paperUrl: `${import.meta.env.BASE_URL}PlugOnCampus_Final_Research_Paper.pdf`,
+    screenshots: [
+      { src: plugOnCampusMap, alt: "Map of verified Weber State charging stations, with simulated utilization and station details for W4." },
+      { src: plugOnCampusUtilization, alt: "Simulated charging utilization over time for three locations, with a station leaderboard." },
+      { src: plugOnCampusHeatmap, alt: "Heatmap of simulated charging sessions by weekday and hour, with a peak on Tuesday at 8 a.m." },
+    ],
+  },
+  {
+    id: "ai-moderation",
+    title: "Built an AI Moderation Platform for Event Submissions",
+    description: "An AI moderation workflow that flags likely event spam for human review without slowing legitimate publishers.",
+    details:
+      "Built a reusable decision-model interface and an Admin review workflow to detect spam in event submissions without slowing down legitimate publishers. The system routes likely spam to human review, records the model’s decision and confidence for traceability, and preserves normal approval rules if the model is unavailable. The same decision-model interface also supports duplicate detection, so teams can reuse it for other content-quality checks.",
+    image: aiModerationImg,
+  },
   {
     id: "1",
     title: "Vue 2 to Vue 3 Migration",
@@ -40,17 +66,6 @@ const portfolioItems = [
     details: `Built an interactive geographic search tool that allows users to define custom areas using either Center + Radius or Polygon-based regions. Used Leaflet to provide an interactive map where users can visualize locations, draw and manage polygons, and define search boundaries.
 
 The Center + Radius option allows users to search for a location, automatically retrieve its coordinates, and create a radius around that point. The Polygon option allows users to define more precise custom geographic areas directly on the map. The tool was integrated into the existing application to make location-based filtering and geographic searches more flexible and intuitive.`,
-  },
-  {
-    id: "5",
-    title: "Sports Journey Tracker",
-    description:
-      "A responsive React application that helps athletes track training sessions and visualize progress over time.",
-    image: sportImg,
-    details: `Sports Journey Tracker is a performance-focused web app designed for athletes to log workouts,
-monitor training history, and visualize progress using dynamic charts.
-Firebase is used for real-time data storage and authentication, with a strong emphasis on mobile responsiveness,
-clean design, and real-world usability inspired by my experience as an NCAA Division I athlete.`,
   },
 ];
 

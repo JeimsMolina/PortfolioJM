@@ -1,7 +1,7 @@
 import { useParams, Link } from 'react-router-dom';
 import portfolioItems from '../data/PortfolioData';
 import { motion } from 'framer-motion';
-import { FiArrowLeft, FiArrowUpRight } from 'react-icons/fi';
+import { FiArrowLeft, FiArrowUpRight, FiDownload } from 'react-icons/fi';
 import { useEffect, useState } from 'react';
 
 const PortfolioDetail = () => {
@@ -44,24 +44,40 @@ const PortfolioDetail = () => {
     >
       <Link to="/portfolio" className="back-link"><FiArrowLeft /> All projects</Link>
 
-      <div className="detail-hero glass">
-        <img src={images[imgIndex]} alt={project.title} />
-        <div className="detail-hero-overlay" />
-        {images.length > 1 && (
-          <div className="detail-dots">
-            {images.map((_, d) => (
-              <span key={d} className={`detail-dot ${d === imgIndex ? 'active' : ''}`} />
-            ))}
-          </div>
+      {!project.screenshots && (
+        <div className="detail-hero glass">
+          <img src={images[imgIndex]} alt={project.title} />
+          <div className="detail-hero-overlay" />
+          {images.length > 1 && (
+            <div className="detail-dots">
+              {images.map((_, d) => (
+                <span key={d} className={`detail-dot ${d === imgIndex ? 'active' : ''}`} />
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      <div className="detail-body">
+        <span className="section-eyebrow">Project {index + 1} / {portfolioItems.length}</span>
+        <h1 className="detail-title">{project.title}</h1>
+        <p className="detail-desc">{project.description}</p>
+        {project.details && <p className="detail-details">{project.details}</p>}
+        {project.paperUrl && (
+          <a href={project.paperUrl} className="btn btn-primary" download>
+            <FiDownload aria-hidden="true" /> Download research paper (PDF)
+          </a>
         )}
       </div>
 
-      <div className="detail-body">
-        <span className="section-eyebrow">Project {project.id} / {portfolioItems.length}</span>
-        <h1 className="detail-title">{project.title}</h1>
-        <p className="detail-desc">{project.description}</p>
-        <p className="detail-details">{project.details}</p>
-      </div>
+      {project.screenshots && (
+        <section className="detail-screenshots">
+          <h2>Dashboard screenshots</h2>
+          {project.screenshots.map(({ src, alt }) => (
+            <img key={src} src={src} alt={alt} loading="lazy" />
+          ))}
+        </section>
+      )}
 
       <div className="detail-nav">
         <Link to="/portfolio" className="btn btn-outline"><FiArrowLeft /> Back to Portfolio</Link>
@@ -84,6 +100,9 @@ const PortfolioDetail = () => {
         .detail-title { font-size: clamp(2rem, 4.5vw, 3rem); margin: 0.5rem 0 1.2rem; }
         .detail-desc { font-size: 1.15rem; color: var(--beige-dim); margin-bottom: 1.5rem; }
         .detail-details { font-size: 1rem; color: var(--beige-dim); line-height: 1.8; white-space: pre-line; padding-left: 1.2rem; border-left: 2px solid var(--accent); }
+        .detail-details + .btn { margin-top: 1.5rem; }
+        .detail-screenshots { display: grid; gap: 1.5rem; margin-top: 2.5rem; }
+        .detail-screenshots img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
         .detail-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
         .next-link { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--beige-dim); font-size: 0.92rem; transition: color 0.3s var(--ease); }
         .next-link strong { color: var(--accent-bright); margin-left: 0.3rem; }
